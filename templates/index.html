@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Insurance Claim Prediction</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🚗 Insurance Claim Prediction System</h1>
+
+<form action="/predict" method="POST">
+
+<div class="row">
+
+<div class="input-box">
+
+<label>Gender</label>
+
+<select name="Gender">
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Age</label>
+
+<input type="number" name="Age" required>
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="input-box">
+
+<label>Driving License</label>
+
+<select name="Driving_License">
+
+<option value="1">Yes</option>
+<option value="0">No</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Region Code</label>
+
+<input type="number" step="0.1" name="Region_Code" required>
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="input-box">
+
+<label>Previously Insured</label>
+
+<select name="Previously_Insured">
+
+<option value="1">Yes</option>
+<option value="0">No</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Vehicle Age</label>
+
+<select name="Vehicle_Age">
+
+<option value="< 1 Year">< 1 Year</option>
+
+<option value="1-2 Year">1-2 Year</option>
+
+<option value="> 2 Years">> 2 Years</option>
+
+</select>
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="input-box">
+
+<label>Vehicle Damage</label>
+
+<select name="Vehicle_Damage">
+
+<option value="Yes">Yes</option>
+
+<option value="No">No</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Annual Premium</label>
+
+<input type="number" name="Annual_Premium" required>
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="input-box">
+
+<label>Policy Sales Channel</label>
+
+<input type="number" name="Policy_Sales_Channel" required>
+
+</div>
+
+<div class="input-box">
+
+<label>Vintage</label>
+
+<input type="number" name="Vintage" required>
+
+</div>
+
+</div>
+
+<input type="submit" value="Predict">
+
+</form>
+
+{% if prediction %}
+
+<div class="result">
+
+<h2>{{ prediction }}</h2>
+
+<h3>Probability : {{ probability }}%</h3>
+
+</div>
+
+<hr>
+
+<h1>📊 Project Dashboard</h1>
+
+<div class="graph">
+
+<h3>Target Distribution</h3>
+
+<img src="{{ url_for('static', filename='images/target_distribution.png') }}">
+
+</div>
+
+<div class="graph">
+
+<h3>Gender Distribution</h3>
+
+<img src="{{ url_for('static', filename='images/gender_distribution.png') }}">
+
+</div>
+
+<div class="graph">
+
+<h3>Age Distribution</h3>
+
+<img src="{{ url_for('static', filename='images/age_distribution.png') }}">
+
+</div>
+
+<div class="graph">
+
+<h3>Vehicle Age Distribution</h3>
+
+<img src="{{ url_for('static', filename='images/vehicle_age_distribution.png') }}">
+
+</div>
+
+<div class="graph">
+
+<h3>Vehicle Damage Distribution</h3>
+
+<img src="{{ url_for('static', filename='images/vehicle_damage_distribution.png') }}">
+
+</div>
+
+<div class="graph">
+
+<h3>Previously Insured</h3>
+
+<img src="{{ url_for('static', filename='images/previously_insured.png') }}">
+
+</div>
+
+<div class="graph">
+
+<h3>Annual Premium Distribution</h3>
+
+<img src="{{ url_for('static', filename='images/annual_premium_distribution.png') }}">
+
+</div>
+
+<div class="graph">
+
+<h3>Correlation Heatmap</h3>
+
+<img src="{{ url_for('static', filename='images/correlation_heatmap.png') }}">
+
+</div>
+
+<div class="graph">
+
+<h3>Age vs Response</h3>
+
+<img src="{{ url_for('static', filename='images/age_vs_response.png') }}">
+
+</div>
+
+<div class="graph">
+
+<h3>Annual Premium vs Response</h3>
+
+<img src="{{ url_for('static', filename='images/premium_vs_response.png') }}">
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
